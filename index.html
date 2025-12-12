@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carbon Footprint Calculator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #a8e063, #56ab2f);
+        margin: 0;
+        padding: 0;
+        color: #fff;
+        animation: fadeIn 1.5s ease-in-out;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .container {
+        max-width: 800px;
+        margin: 40px auto;
+        background: rgba(0, 0, 0, 0.35);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        backdrop-filter: blur(5px);
+        animation: slideUp 1.2s ease;
+    }
+
+    @keyframes slideUp { from { transform: translateY(50px); opacity: 0;} to { transform: translateY(0); opacity: 1;} }
+
+    h1, h2 {
+        text-align: center;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+    }
+
+    label {
+        font-size: 18px;
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+    }
+
+    select, input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        margin-top: 5px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 20px;
+        padding: 12px;
+        background: #2ecc71;
+        border: none;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover { background: #27ae60; transform: scale(1.05); }
+
+    #result {
+        margin-top: 25px;
+        padding: 20px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+        font-size: 18px;
+        animation: fadeIn 1s;
+    }
+    /* Added responsiveness */
+    @media(max-width:600px){
+        .container{ margin:20px; padding:20px; }
+        h1{ font-size:24px; }
+        h2{ font-size:18px; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>🌿 Carbon Footprint Calculator</h1>
+    <img src="https://cdn-icons-png.flaticon.com/512/2903/2903487.png" width="80" style="display:block;margin:auto;filter:drop-shadow(0 0 5px #000);">🌿 Carbon Footprint Calculator</h1>
+    <h2>Calculate • Improve • Go Green</h2>
+
+    <label>Average kilometers you travel per day:</label>
+    <input type="number" id="km" placeholder="Enter km" />
+
+    <label>Select your primary vehicle:</label>
+    <select id="vehicle">
+        <option value="0.09">Bike / Scooter (0.09 kg CO₂ per km)</option>
+        <option value="0.12">Car - Petrol (0.12 kg CO₂ per km)</option>
+        <option value="0.1">Car - Diesel (0.10 kg CO₂ per km)</option>
+        <option value="0.0">Public Transport (0.00 kg CO₂ per km)</option>
+        <option value="0.0">Cycle / Walk (0.00 kg CO₂ per km)</option>
+    </select>
+
+    <h2>🌱 Green Deeds</h2>
+
+    <label>How many trees have you planted this year?</label>
+    <input type="number" id="trees" placeholder="Enter number" />
+
+    <label>How often do you use public transport?</label>
+    <select id="transport">
+        <option value="3">Daily</option>
+        <option value="2">Frequently</option>
+        <option value="1">Rarely</option>
+    </select>
+
+    <label>How often do you recycle?</label>
+    <select id="recycle">
+        <option value="3">Always</option>
+        <option value="2">Sometimes</option>
+        <option value="1">Never</option>
+    </select>
+
+    <button onclick="calculate()">Calculate Carbon Footprint</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    let km = document.getElementById("km").value;
+    let emission = document.getElementById("vehicle").value;
+    let trees = document.getElementById("trees").value;
+    let transport = parseInt(document.getElementById("transport").value);
+    let recycle = parseInt(document.getElementById("recycle").value);
+
+    let carbon = km * emission * 30;
+
+    let greenScore = parseInt(trees) + transport + recycle;
+
+    let message = `<h3>Your Monthly Carbon Footprint: <b>${carbon.toFixed(2)} kg CO₂</b></h3>`;
+
+    message += `<p>Safe Monthly Range: <b>Below 50 kg CO₂</b></p>`;
+
+    if (carbon <= 50) message += `<p style='color: lightgreen;'>👍 Great job! You're within a safe range.</p>`;
+    else message += `<p style='color: yellow;'>⚠️ Try reducing your footprint using the tips below.</p>`;
+
+    message += `<h3>Your Green Score: ${greenScore}</h3>`;
+
+    if (greenScore >= 6) message += `<p style='color: lightgreen;'>🌟 Excellent! You are very eco-friendly.</p>`;
+    else message += `<p style='color: #f7ff00;'>🌱 Keep improving your green habits!</p>`;
+
+    message += `
+        <h3>Tips to Reduce Carbon Footprint:</h3>
+        <ul>
+            <li>Use public transport more often.</li>
+            <li>Plant trees regularly.</li>
+            <li>Reduce private vehicle use.</li>
+            <li>Recycle waste properly.</li>
+            <li>Save electricity at home.</li>
+        </ul>
+    `;
+
+    document.getElementById("result").innerHTML = message;
+}
+    // Chart.js CDN
+    const script = document.createElement('script');
+    script.src = "https://cdn.jsdelivr.net/npm/chart.js";
+    document.head.appendChild(script);
+
+    script.onload = function(){
+        const chartContainer = document.createElement('canvas');
+        chartContainer.id = "carbonChart";
+        document.getElementById("result").appendChild(chartContainer);
+    };
+</script>
+
+    <audio autoplay loop>
+        <source src="https://www.fesliyanstudios.com/play-mp3/387" type="audio/mpeg">
+    </audio>
+</body>
+</html>
